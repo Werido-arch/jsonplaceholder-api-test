@@ -28,3 +28,16 @@ def assert_fields(payload, required_fields):
     for name, typ in required_fields.items():
         assert name in payload, f"缺少字段 {name}"
         assert isinstance(payload[name], typ), f"{name} 类型不对，期望 {typ}"
+import random
+import string
+
+@pytest.fixture
+def data_factory():
+    # 模拟一个可以自动生成随机测试数据的工厂类
+    def generate_post(user_id=None):
+        return {
+            "title": "".join(random.choices(string.ascii_letters, k=10)),
+            "body": "Auto-generated body for testing",
+            "userId": user_id if user_id else random.randint(1, 10)
+        }
+    return generate_post
