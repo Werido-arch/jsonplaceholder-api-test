@@ -7,7 +7,12 @@ TIMEOUT = 30
 @pytest.fixture(scope="session")
 def api():
     s = requests.Session()
-    s.headers.update({"Content-Type": "application/json"})
+    # 模拟企业级鉴权：假设我们已经登录拿到了 Token
+    token = "fake_enterprise_token_123456"
+    s.headers.update({
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {token}" # 这里增加了鉴权请求头
+    })
     yield s
     s.close()
 
